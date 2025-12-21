@@ -35,7 +35,7 @@ Parker organizes comics using metadata from ComicInfo.xml files. Understanding t
 ```
 
 **Use Case:** 
-- Official publisher multi book events (Legends, Infinite Crisis, War of the Gods, Inferno)
+- Official publisher multi book events (Legends, Infinite Crisis, War of the Gods, Inferno) designed to be read in a particular order
 - Trade paperback reading orders
 - Omnibus volumes
 - Marvel Unlimited/DC Universe recommended orders
