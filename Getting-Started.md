@@ -88,7 +88,7 @@ You will see a row on the page representing your new library.  Click the ```Scan
 The page will poll for the job to know when it's complete.  You can also review jobs on the 'Scan Jobs' card from the admin home.
 
 
-### ⚠️ Building from source ⚠️
+### Building from source
 
 If you prefer to get into the trenches you can instead directly clone the source code
 
