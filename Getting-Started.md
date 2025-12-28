@@ -20,6 +20,23 @@ docker run -d \
   ghcr.io/parker-server/parker:latest
 ```
 
+3. Advanced Configuration via CLI
+You can configure any setting from the .env file directly in your docker run command using the -e flag. This is particularly useful for setting up your environment without manually editing files.
+
+Example: Running on a subpath with Proxy Trust
+
+```
+docker run -d \
+  --name parker \
+  -p 8000:8000 \
+  -e BASE_URL=/comics \
+  -e TRUSTED_PROXIES="172.18.0.1,192.168.1.50" \
+  -e ALLOWED_ORIGINS="https://comics.yourdomain.com" \
+  -v /path/to/config:/app/storage \
+  -v /path/to/comics:/comics \
+  ghcr.io/parker-server/parker:latest
+```
+
 3. Recommended Setup (Docker Compose)
 For a more permanent installation, use a docker-compose.yml file. This allows you to manage environment variables in a dedicated .env file.
 
