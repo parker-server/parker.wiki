@@ -43,7 +43,7 @@ location /parker/ {
 ### Caddy Configuration
 Caddy handles most headers automatically, but you must ensure the subpath is handled correctly:
 
-```
+```caddy
 parker.example.com {
     handle_path /parker/* {
         reverse_proxy parker:8000
@@ -53,11 +53,40 @@ parker.example.com {
 
 ### Traefik Configuration
 ```yaml
-middlewares:
-  parker-strip:
-    stripPrefix:
-      prefixes:
-        - "/parker"
+version: "3.9"
+
+services:
+  traefik:
+    image: traefik:v2.11
+    command:
+      - "--providers.docker=true"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "80:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  parker:
+    image: ghcr.io/parker-server/parker:latest
+    environment:
+      BASE_URL: "parker"
+    labels:
+      - "traefik.enable=true"
+
+      # Router: match /parker or anything under it
+      - "traefik.http.routers.parker.rule=PathPrefix(`/parker`)"
+
+      # EntryPoint
+      - "traefik.http.routers.parker.entrypoints=web"
+
+      # Middleware: strip the /parker prefix before forwarding
+      - "traefik.http.middlewares.parker-strip.stripprefix.prefixes=/parker"
+
+      # Attach middleware to router
+      - "traefik.http.routers.parker.middlewares=parker-strip"
+
+      # Service: forward to Parker’s internal port
+      - "traefik.http.services.parker.loadbalancer.server.port=8000"
 
 ```
 
