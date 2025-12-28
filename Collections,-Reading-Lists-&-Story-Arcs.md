@@ -1,5 +1,3 @@
-# Collections, Reading Lists & Story Arcs
-
 Parker organizes comics using metadata from ComicInfo.xml files. Understanding the difference between Collections, Reading Lists, and Story Arcs helps you organize your library effectively.
 
 ## Collections
