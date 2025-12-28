@@ -88,6 +88,20 @@ You will see a row on the page representing your new library.  Click the ```Scan
 The page will poll for the job to know when it's complete.  You can also review jobs on the 'Scan Jobs' card from the admin home.
 
 
+### ⚠️ Building from source ⚠️
+
+If you prefer to get into the trenches you can instead directly clone the source code
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/parker-server/parker.git
+   cd parker
+   
+2. Configure the docker-compose.yml with volume mappings, port, etc as explained in the above sections
+
+3. ```docker-compose up -d --build```
+
+
 
 
 
