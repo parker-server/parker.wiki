@@ -29,13 +29,13 @@ To correctly handle redirects and protocol detection, you must update these vari
 If using Nginx, ensure you pass the following headers so Parker’s ProxyHeadersMiddleware can identify secure connections:
 
 ```nginx
-location /comics/ {
+location /parker/ {
     proxy_pass http://127.0.0.1:8000/; # Note the trailing slash
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_set_header X-Forwarded-Proto $scheme;
-    proxy_set_header X-Forwarded-Prefix /comics;
+    proxy_set_header X-Forwarded-Prefix /parker;
     proxy_set_header X-Forwarded-Host $host;
 }
 ```
@@ -44,11 +44,21 @@ location /comics/ {
 Caddy handles most headers automatically, but you must ensure the subpath is handled correctly:
 
 ```
-comics.example.com {
-    handle_path /comics/* {
+parker.example.com {
+    handle_path /parker/* {
         reverse_proxy parker:8000
     }
 }
+```
+
+### Traefik Configuration
+```yaml
+middlewares:
+  parker-strip:
+    stripPrefix:
+      prefixes:
+        - "/parker"
+
 ```
 
 ### Troubleshooting ⚠️
