@@ -5,6 +5,21 @@ Welcome to Parker! This guide will help you get your personal comic server up an
 - A directory containing your comic collection (currently supporting .cbz and .cbr).
 - (Optional) Docker Compose for easier management.
 
+## Channel selection
+Parker publishes two Docker image channels:
+
+- **Stable (recommended):**
+The latest tag is built from versioned releases and is the recommended option for most users.
+
+`parker:latest`
+
+- **Edge**:
+The edge tag is built automatically from every commit to master.
+It includes the newest features and fixes, but may be less stable
+
+`parker:edge`
+
+
 ### Quick Start (Docker Run)
 If you want to test Parker quickly, run the following command. Replace the paths on the left side of the : with your actual local directories:
 
