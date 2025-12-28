@@ -1,13 +1,11 @@
-Welcome to Parker! This guide will help you get your personal comic server up and running using Docker.
+## Welcome to Parker! This guide will help you get your personal comic server up and running using Docker.
 
-1. Prerequisites
-Docker installed on your host machine.
+### Prerequisites
+- Docker installed on your host machine.
+- A directory containing your comic collection (currently supporting .cbz and .cbr).
+- (Optional) Docker Compose for easier management.
 
-A directory containing your comic collection (currently supporting .cbz and .cbr).
-
-(Optional) Docker Compose for easier management.
-
-2. Quick Start (Docker Run)
+### Quick Start (Docker Run)
 If you want to test Parker quickly, run the following command. Replace the paths on the left side of the : with your actual local directories:
 
 ```
@@ -20,7 +18,7 @@ docker run -d \
   ghcr.io/parker-server/parker:latest
 ```
 
-3. Advanced Configuration via CLI
+### Advanced Configuration via CLI
 You can configure any setting from the .env file directly in your docker run command using the -e flag. This is particularly useful for setting up your environment without manually editing files.
 
 Example: Running on a subpath with Proxy Trust
@@ -37,7 +35,7 @@ docker run -d \
   ghcr.io/parker-server/parker:latest
 ```
 
-3. Recommended Setup (Docker Compose)
+### Recommended Setup (Docker Compose)
 For a more permanent installation, use a docker-compose.yml file. This allows you to manage environment variables in a dedicated .env file.
 
 docker-compose.yml
@@ -56,7 +54,7 @@ services:
     restart: unless-stopped
 ```
 
-4. Initial Configuration
+### Initial Configuration
 Once the container is running, access the web UI at http://localhost:8000.
 
 Admin Account: Parker automatically creates the user **admin**, password **admin** on first boot
