@@ -23,7 +23,7 @@ It includes the newest features and fixes, but may be less stable
 ### Quick Start (Docker Run)
 If you want to test Parker quickly, run the following command. Replace the paths on the left side of the : with your actual local directories:
 
-```
+```bash
 docker run -d \
   --name parker \
   -p 8000:8000 \
@@ -38,7 +38,7 @@ You can configure any setting from the .env file directly in your docker run com
 
 Example: Running on a subpath with Proxy Trust
 
-```
+```bash
 docker run -d \
   --name parker \
   -p 8000:8000 \
@@ -55,7 +55,7 @@ For a more permanent installation, use a docker-compose.yml file. This allows yo
 
 docker-compose.yml
 
-```
+```yml
 services:
   parker:
     image: ghcr.io/parker-server/parker:latest
