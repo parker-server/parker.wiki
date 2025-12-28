@@ -59,6 +59,18 @@ Once the container is running, access the web UI at http://localhost:8000.
 
 Admin Account: Parker automatically creates the user **admin**, password **admin** on first boot
 
+Once logged in, navigate to the administration area at http://localhost:8000/admin
+
+Click the 'Libraries' card and click the ```Add Library``` button
+
+Enter a name and a valid path to the root of your comics folder. Note: if running on Windows, paths must be expressed with reverse slashes.
+  Example: If your comic library resides at ```C:\Users\parker\MyComics```, you would enter ```C:/Users/parker/MyComics``` into the folder path box.
+
+Click the ```Create Library``` button which will save the library.
+
+You will see a row on the page representing your new library.  Click the ```Scan``` button and confirm to kick off your initial scan
+
+The page will poll for the job to know when it's complete.  You can also review jobs on the 'Scan Jobs' card from the admin home.
 
 
 
