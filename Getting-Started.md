@@ -1,4 +1,4 @@
-## Welcome to Parker! This guide will help you get your personal comic server up and running using Docker.
+Welcome to Parker! This guide will help you get your personal comic server up and running using Docker.
 
 ### Prerequisites
 - Docker installed on your host machine.
