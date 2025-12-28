@@ -21,9 +21,9 @@ Required Environment Variables
 
 To correctly handle redirects and protocol detection, you must update these variables in your .env:
 
-- BASE_URL: Set this to your subpath (e.g., /comics) or / for root.
-- TRUSTED_PROXIES: Add the internal IP of your proxy container (usually 127.0.0.1 or the Docker gateway IP like 172.18.0.1).
-- ALLOWED_ORIGINS: Add your public domain (e.g., https://comics.example.com).
+- `BASE_URL`: Set this to your subpath (e.g., `/comics`) or `/` for root.
+- `TRUSTED_PROXIES`: Add the internal IP of your proxy container (usually `127.0.0.1` or the Docker gateway IP like `172.18.0.1`).
+- `ALLOWED_ORIGINS`: Add your public domain (e.g., `https://comics.example.com`).
 
 ### Nginx Configuration
 If using Nginx, ensure you pass the following headers so Parker’s ProxyHeadersMiddleware can identify secure connections:
