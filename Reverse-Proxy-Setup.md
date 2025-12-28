@@ -28,7 +28,7 @@ To correctly handle redirects and protocol detection, you must update these vari
 ### Nginx Configuration
 If using Nginx, ensure you pass the following headers so Parker’s ProxyHeadersMiddleware can identify secure connections:
 
-```
+```nginx
 location /comics/ {
     proxy_pass http://127.0.0.1:8000/; # Note the trailing slash
     proxy_set_header Host $host;
@@ -51,12 +51,23 @@ comics.example.com {
 ```
 
 ### Troubleshooting
-Mixed Content Errors: If your browser blocks images, ensure TRUSTED_PROXIES is set correctly so Parker knows the connection is https.
 
-Broken Links: Verify that BASE_URL in Parker matches the subpath defined in your proxy.
+1. "Mixed Content" or Broken Share Button
+   - **The Symptom**: Images don't load, or the "Share Stats" button in your Year in Review throws a security error.
+   - **The Cause**: Parker thinks it is being accessed via `http` because the reverse proxy headers are being ignored.
+   - **The Fix**: Ensure `TRUSTED_PROXIES` is set to the correct IP of your proxy. If you are on a private, isolated home network, you can use `TRUSTED_PROXIES="*"` to verify if this is the issue.
 
-Share Button Failure: Sharing and Clipboard features require an HTTPS connection; they will be disabled on standard http.
+2. Redirects to `/login` instead of `/comics/login`
+   - **The Symptom**: After logging out or an expired session, you are sent to a "404 Not Found" page at the root of your domain.
+   - **The Cause**: The `BASE_URL` environment variable is missing or incorrect.
+   - **The Fix**: Check your `docker run` flags or `.env` file to ensure `BASE_URL` matches the subpath configured in Nginx/Caddy.
 
-
+3. 502 Bad Gateway
+   - **The Symptom**: Nginx or Caddy shows a "502 Bad Gateway" error immediately.
+   - **The Cause**: The proxy cannot reach the Parker container.
+   - **The Fix**: 
+      - Ensure both containers are on the same Docker network.
+      - Verify Parker is listening on `HOST=0.0.0.0` (not `127.0.0.1`) inside the container.
+      - Check that the proxy is pointing to the correct container name and port (e.g., `proxy_pass http://parker:8000;`).
 
 
