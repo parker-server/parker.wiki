@@ -1,12 +1,12 @@
-Running Parker behind a reverse proxy (like Nginx, Caddy, or Traefik) allows you to use HTTPS, custom domains, and subpaths (e.g., yourdomain.com/comics).
+Running Parker behind a reverse proxy (like Nginx, Caddy, or Traefik) allows you to use HTTPS, custom domains, and subpaths (e.g., `yourdomain.com/comics`).
 
 ### Docker Run Configuration
 
 If you are deploying Parker behind a proxy using a standard docker run command, you must pass the following environment variables to ensure the backend correctly recognizes your subpath and secure protocol (HTTPS):
 
-- BASE_URL: The subpath your proxy is listening on (e.g., -e BASE_URL=/comics).
-- TRUSTED_PROXIES: The internal IP address of your Nginx, Caddy, or Traefik container (e.g., -e TRUSTED_PROXIES="172.18.0.1").
-- ALLOWED_ORIGINS: The full public URL of your Parker instance to allow browser-side requests (e.g., -e ALLOWED_ORIGINS="https://parker.example.com").
+- `BASE_URL`: The subpath your proxy is listening on (e.g., `-e BASE_URL=/comics`).
+- `TRUSTED_PROXIES`: The internal IP address of your Nginx, Caddy, or Traefik container (e.g., `-e TRUSTED_PROXIES="172.18.0.1"`).
+- `ALLOWED_ORIGINS`: The full public URL of your Parker instance to allow browser-side requests (e.g., `-e ALLOWED_ORIGINS="https://parker.example.com"`).
 
 Why these flags are mandatory
 Protocol Detection: Without TRUSTED_PROXIES, Parker may attempt to serve content over http instead of https, leading to "Mixed Content" warnings in your browser.
@@ -50,7 +50,7 @@ comics.example.com {
 }
 ```
 
-### Troubleshooting
+### Troubleshooting ⚠️
 
 1. "Mixed Content" or Broken Share Button
    - **The Symptom**: Images don't load, or the "Share Stats" button in your Year in Review throws a security error.
