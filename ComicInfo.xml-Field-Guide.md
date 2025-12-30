@@ -261,7 +261,7 @@ Uncanny X-Men #129-138 tagged as "The Dark Phoenix Saga"
 
 Common values: `Single Issue`, `Trade Paperback`, `Hardcover`, `Omnibus`, `Graphic Novel`
 
-**Note:** Parker pays close attention to the formats 'Annual', 'One-Shot' and 'Special'.  These formats will have a visual badge applied on their cover as well as Annuals and Specials being categorized into their own tabs on the Series page.
+**Note:** Parker pays close attention to the formats 'Annual' and 'Special'.  These formats will have a visual badge applied on their cover as well as Annuals and Specials being categorized into their own tabs on the Series page.
 
 #### PageCount
 ```xml
