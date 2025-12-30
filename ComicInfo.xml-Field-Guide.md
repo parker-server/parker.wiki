@@ -332,7 +332,7 @@ These fields are part of the ComicInfo.xml spec but are not currently used by Pa
 - `BlackAndWhite`
 - `Manga` (reading direction)
 
-Note: Parker preserves these fields when reading/writing files, but doesn't use them for any functionality yet.
+Note: Parker preserves these fields when reading files, but doesn't use them for any functionality yet.
 
 ***
 
