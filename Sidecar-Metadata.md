@@ -81,3 +81,5 @@ Parker follows a strict hierarchy when deciding which description to display, en
 - Flat Folders: If both series.txt and volume.txt are in the same folder, Parker assigns each to its respective database model.
 
 - Permissions: Ensure the Parker service has read access to these text/XML files on your host system.
+
+- Automatic Clearance: If a sidecar file is deleted from your filesystem, Parker will detect the change during the next scan (or via Watcher) and clear the summary_override field in the database, reverting the display to the default issue-level metadata.
