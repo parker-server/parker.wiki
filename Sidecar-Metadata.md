@@ -1,3 +1,5 @@
+# ****SCHEDULED TO BE IN NEXT (0.1.17) VERSION****
+
 # 📖 Sidecar Metadata Guide
 
 This guide explains how to use Sidecar Metadata files to customize descriptions for your Series and Volumes. While Parker automatically extracts information from your comic archives, sidecars allow you to maintain a "Single Source of Truth" on your file system without ever modifying your original .cbz or .cbr files.
