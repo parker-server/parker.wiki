@@ -228,7 +228,9 @@ If you prefer to get into the trenches you can instead directly clone the source
    
 2. Configure the docker-compose.yml with volume mappings, port, etc as explained in the above sections
 
-3. ```docker-compose up -d --build```
+3. ```bash
+   docker-compose up -d --build
+   ```
 
 
 
