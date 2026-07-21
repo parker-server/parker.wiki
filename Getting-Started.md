@@ -21,14 +21,14 @@ It includes the newest features and fixes, but may be less stable
 
 
 ### Quick Start (Docker Run)
-If you want to test Parker quickly, run the following command. Replace the paths on the left side of the : with your actual local directories:
+If you want to test Parker quickly, run the following command. Replace the paths on the left side of the `:` with your actual local directories:
 
 ```bash
 docker run -d \
   --name parker \
   -p 8000:8000 \
   -v /path/to/config:/app/storage \
-  -v /path/to/comics:/comics \
+  -v /path/to/comics:/comics:ro \
   -e BASE_URL=/ \
   -e COMICS_PATH=/comics \
   ghcr.io/parker-server/parker:latest
@@ -50,7 +50,7 @@ docker run -d \
   -e TRUSTED_PROXIES="172.18.0.1,192.168.1.50" \
   -e ALLOWED_ORIGINS="https://comics.yourdomain.com" \
   -v /path/to/config:/app/storage \
-  -v /path/to/comics:/comics \
+  -v /path/to/comics:/comics:ro \
   ghcr.io/parker-server/parker:latest
 ```
 
@@ -82,7 +82,7 @@ SECRET_KEY=change-me
 ```
 
 ### Initial Configuration
-Once the container is running, access the web UI at http://localhost:8000.
+Once the container is running, access the web UI at http://localhost:8000, or the host port you mapped with `PARKER_PORT` / `-p`.
 
 Admin Account: Parker automatically creates the user **admin**, password **admin** on first boot
 
@@ -109,6 +109,7 @@ If you prefer to get into the trenches you can instead directly clone the source
    ```bash
    git clone https://github.com/parker-server/parker.git
    cd parker
+   ```
    
 2. Configure the docker-compose.yml with volume mappings, port, etc as explained in the above sections
 
