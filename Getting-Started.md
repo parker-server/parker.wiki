@@ -30,8 +30,11 @@ docker run -d \
   -v /path/to/config:/app/storage \
   -v /path/to/comics:/comics \
   -e BASE_URL=/ \
+  -e COMICS_PATH=/comics \
   ghcr.io/parker-server/parker:latest
 ```
+
+Parker listens on port `8000` inside the container. To use a different host port, change the left side of the port mapping. For example, `-p 9000:8000` exposes Parker at `http://localhost:9000`.
 
 ### Advanced Configuration via CLI
 You can configure any setting from the .env file directly in your docker run command using the -e flag. This is particularly useful for setting up your environment without manually editing files.
@@ -43,6 +46,7 @@ docker run -d \
   --name parker \
   -p 8000:8000 \
   -e BASE_URL=/comics \
+  -e COMICS_PATH=/comics \
   -e TRUSTED_PROXIES="172.18.0.1,192.168.1.50" \
   -e ALLOWED_ORIGINS="https://comics.yourdomain.com" \
   -v /path/to/config:/app/storage \
@@ -61,12 +65,20 @@ services:
     image: ghcr.io/parker-server/parker:latest
     container_name: parker
     ports:
-      - "8000:8000"
+      - "${PARKER_PORT:-8000}:8000"
     env_file: .env  # Loads your configuration
     volumes:
       - /path/to/config:/app/storage
-      - /path/to/comics:/comics
+      - /path/to/comics:/comics:ro
     restart: unless-stopped
+```
+
+Example .env
+```
+PARKER_PORT=8000
+BASE_URL=/
+COMICS_PATH=/comics
+SECRET_KEY=change-me
 ```
 
 ### Initial Configuration
@@ -78,8 +90,9 @@ Once logged in, navigate to the administration area at http://localhost:8000/adm
 
 Click the 'Libraries' card and click the ```Add Library``` button
 
-Enter a name and a valid path to the root of your comics folder. Note: if running on Windows, paths must be expressed with reverse slashes.
-  Example: If your comic library resides at ```C:\Users\parker\MyComics```, you would enter ```C:/Users/parker/MyComics``` into the folder path box.
+Use `Browse` to select a folder under the configured `COMICS_PATH` root. For the Docker examples above, that root is `/comics`.
+
+If entering a path manually, use the path inside the container, such as `/comics` or `/comics/DC`, not the host path from the left side of the Docker volume mapping.
 
 Click the ```Create Library``` button which will save the library.
 
