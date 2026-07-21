@@ -15,7 +15,7 @@ The latest tag is built from versioned releases and is the recommended option fo
 
 - **Edge**:
 The edge tag is built automatically from every commit to master.
-It includes the newest features and fixes, but may be less stable
+It includes the newest features and fixes, but may be less stable.
 
 `parker:edge`
 
@@ -86,17 +86,17 @@ Once the container is running, access the web UI at http://localhost:8000, or th
 
 Admin Account: Parker automatically creates the user **admin**, password **admin** on first boot
 
-Once logged in, navigate to the administration area at http://localhost:8000/admin
+Once logged in, navigate to the administration area at `/admin`, such as `http://localhost:8000/admin`.
 
-Click the 'Libraries' card and click the ```Add Library``` button
+Click the 'Libraries' card and click the `Add Library` button
 
 Use `Browse` to select a folder under the configured `COMICS_PATH` root. For the Docker examples above, that root is `/comics`.
 
 If entering a path manually, use the path inside the container, such as `/comics` or `/comics/DC`, not the host path from the left side of the Docker volume mapping.
 
-Click the ```Create Library``` button which will save the library.
+Click the `Create Library` button which will save the library.
 
-You will see a row on the page representing your new library.  Click the ```Scan``` button and confirm to kick off your initial scan
+You will see a row on the page representing your new library.  Click the `Scan` button and confirm to kick off your initial scan
 
 The page will poll for the job to know when it's complete.  You can also review jobs on the 'Scan Jobs' card from the admin home.
 
