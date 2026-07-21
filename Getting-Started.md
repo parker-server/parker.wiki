@@ -7,15 +7,6 @@ Welcome to Parker! This guide will help you get your personal comic server up an
 
 ## Channel selection
 Parker publishes two Docker image channels:
-Welcome to Parker! This guide will help you get your personal comic server up and running using Docker.
-
-### Prerequisites
-- Docker installed on your host machine.
-- A directory containing your comic collection (currently supporting .cbz and .cbr).
-- (Optional) Docker Compose for easier management.
-
-## Channel selection
-Parker publishes two Docker image channels:
 
 - **Stable (recommended):**
 The latest tag is built from versioned releases and is the recommended option for most users.
