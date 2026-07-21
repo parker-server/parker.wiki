@@ -109,7 +109,7 @@ If you prefer to get into the trenches you can instead directly clone the source
 
    ```bash
    git clone https://github.com/parker-server/parker.git
-   cd parker
+   cd parker```
    
 2. Configure the `docker-compose.yml` with volume mappings, port, etc as explained in the above sections
 
