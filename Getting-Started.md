@@ -31,6 +31,9 @@ docker run -d \
   -v /path/to/comics:/comics:ro \
   -e BASE_URL=/ \
   -e COMICS_PATH=/comics \
+  -e SECRET_KEY="change-me" \
+  -e INITIAL_ADMIN_USERNAME="admin" \
+  -e INITIAL_ADMIN_PASSWORD="<your initial admin password>" \
   ghcr.io/parker-server/parker:latest
 ```
 
@@ -49,6 +52,7 @@ docker run -d \
   -e COMICS_PATH=/comics \
   -e TRUSTED_PROXIES="172.18.0.1,192.168.1.50" \
   -e ALLOWED_ORIGINS="https://comics.yourdomain.com" \
+  -e SECRET_KEY="change-me" \
   -e INITIAL_ADMIN_USERNAME="admin" \
   -e INITIAL_ADMIN_PASSWORD="<your initial admin password>" \
   -v /path/to/config:/app/storage \
